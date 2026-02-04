@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> MY FAV BATMAN IS U 💜</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive;
+  }
+
+  body {
+    background: radial-gradient(circle at top, #1a0026, #000);
+    height: 100vh;
+    overflow: hidden;
+    color: #e6c7ff;
+  }
+
+  /* Glitter effect */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(#b266ff 1px, transparent 1px),
+      radial-gradient(#ffb3ff 1px, transparent 1px);
+    background-size: 80px 80px, 120px 120px;
+    opacity: 0.25;
+    pointer-events: none;
+    animation: sparkle 10s linear infinite;
+  }
+
+  @keyframes sparkle {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 500px 500px, -500px -500px; }
+  }
+
+  /* Button */
+  .magic-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 18px 40px;
+    font-size: 22px;
+    color: #fff;
+    background: linear-gradient(90deg, #8a2be2, #ff66ff);
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #b266ff;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-15px); }
+  }
+
+  /* Big bat message */
+  .bat-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 320px;
+    height: 180px;
+    background: #1a0026;
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 0 40px #b266ff;
+    text-align: center;
+    padding: 30px;
+    transition: 0.6s ease;
+    z-index: 10;
+  }
+
+  .bat-message.show {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .bat-message h2 {
+    color: #ffccff;
+    font-size: 20px;
+    animation: fadeText 2s ease forwards;
+  }
+
+  @keyframes fadeText {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Bats */
+  .bat {
+    position: absolute;
+    font-size: 22px;
+    color: black;
+    animation: fly linear infinite;
+  }
+
+  @keyframes fly {
+    from { transform: translateX(-50px); }
+    to { transform: translateX(110vw); }
+  }
+</style>
+</head>
+
+<body>
+
+<button class="magic-btn" onclick="showMessage()"> TO MY BATMAN 🦇</button>
+
+<div class="bat-message" id="batMsg">
+  <h2>
+    I hope u all success in ur life y syd 💜 <br>
+    Made with ur harlyyy 🦇✨
+  </h2>
+</div>
+
+<script>
+  function showMessage() {
+    document.getElementById("batMsg").classList.add("show");
+  }
+
+  // Create flying bats
+  for (let i = 0; i < 30; i++) {
+    let bat = document.createElement("div");
+    bat.className = "bat";
+    bat.innerHTML = "🦇";
+    bat.style.top = Math.random() * 100 + "vh";
+    bat.style.left = Math.random() * -100 + "px";
+    bat.style.animationDuration = 6 + Math.random() * 10 + "s";
+    document.body.appendChild(bat);
+  }
+</script>
+
+</body>
+</html>
